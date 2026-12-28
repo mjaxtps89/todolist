@@ -27,7 +27,6 @@ export function SessionPlannerView() {
   const setTimer = (_value: boolean) => {};
   const { soundEnabled, soundStyle, volume, setSoundEnabled, setSoundStyle, setVolume } = usePomodoroStore();
   const blocks = useMemo(() => Array.from({ length: s.rounds * 2 }, (_, i) => ({ type: i % 2 ? 'break' : 'focus', minutes: i % 2 ? s.break : s.focus, round: Math.floor(i / 2) + 1 })), [s.focus, s.break, s.rounds]);
-  useEffect(() => { if (!s.running) return; const id = window.setInterval(() => { if (s.secondsLeft === 1 && soundEnabled) playTimerAlarm(soundStyle, volume); s.tick(); }, 1000); return () => window.clearInterval(id); }, [s.running, s.secondsLeft, s.tick, soundEnabled, soundStyle, volume]);
   useEffect(() => { if (s.running) usePomodoroStore.getState().setRunning(false); }, [s.running]);
   useEffect(() => {
     if (!timer) return;

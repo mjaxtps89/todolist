@@ -103,7 +103,7 @@ export default function App() {
   }, [countdownTimer.running]);
 
   useEffect(() => {
-    if (!sessionPlannerTimer.running || activeSection === 'session-planner') return;
+    if (!sessionPlannerTimer.running) return;
     const id = window.setInterval(() => {
       const finished = useSessionPlannerStore.getState().secondsLeft === 1;
       useSessionPlannerStore.getState().tick();
@@ -113,7 +113,7 @@ export default function App() {
       }
     }, 1000);
     return () => window.clearInterval(id);
-  }, [sessionPlannerTimer.running, activeSection]);
+  }, [sessionPlannerTimer.running]);
 
   const timerFloatingMins = String(Math.floor(countdownTimer.secondsLeft / 60)).padStart(2, '0');
   const timerFloatingSecs = String(countdownTimer.secondsLeft % 60).padStart(2, '0');
