@@ -1,5 +1,5 @@
-const CACHE_NAME = 'studyos-pwa-v1';
-const APP_SHELL = ['/', '/index.html', '/manifest.json', '/favicon.svg'];
+const CACHE_NAME = 'studyos-pwa-v2';
+const APP_SHELL = ['/', '/index.html', '/manifest.json', '/manifest.webmanifest', '/favicon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -34,6 +34,10 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
+
+  // Never cache API responses: localStorage remains the offline source of truth,
+  // while feedback and analytics can retry when the connection returns.
+  if (new URL(request.url).pathname.startsWith('/api/')) return;
 
   // Cache-first for same-origin static assets
   event.respondWith(

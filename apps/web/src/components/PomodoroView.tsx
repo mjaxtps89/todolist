@@ -46,20 +46,6 @@ export function PomodoroView() {
 
   const [focusFullscreen, setFocusFullscreen] = useState(false);
   const [focusDark, setFocusDark] = useState(true);
-  const [planner, setPlanner] = useState({ focus: 25, break: 5, rounds: 4 });
-  const [plannerActive, setPlannerActive] = useState(false);
-  const [plannerRound, setPlannerRound] = useState(1);
-
-  const applyPlanner = () => {
-    const focus = Math.max(1, Math.min(180, planner.focus));
-    const rest = Math.max(1, Math.min(60, planner.break));
-    setPlanner({ ...planner, focus, break: rest });
-    setRunning(false);
-    setMode('focus');
-    setSecondsLeft(focus * 60);
-    setPlannerActive(true);
-    setPlannerRound(1);
-  };
 
   const toggleFocusMode = () => {
     setFocusFullscreen((prev) => {
@@ -271,29 +257,6 @@ export function PomodoroView() {
             {desktopNotify ? <Bell className="h-3.5 w-3.5" /> : <BellOff className="h-3.5 w-3.5" />}
             {desktopNotify ? 'Desktop Alerts On' : 'Desktop Alerts Off'}
           </button>
-        </div>
-      </div>
-
-      <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 className="text-sm font-semibold">Session Planner</h3>
-            <p className="mt-1 text-xs text-slate-500">Plan repeating focus and break sessions.</p>
-          </div>
-          <div className="flex gap-2">
-            {([{ focus: 25, rest: 5, rounds: 4 }, { focus: 50, rest: 10, rounds: 3 }, { focus: 90, rest: 20, rounds: 2 }]).map((preset) => (
-              <button key={`${preset.focus}-${preset.rest}-${preset.rounds}`} type="button" onClick={() => setPlanner({ focus: preset.focus, break: preset.rest, rounds: preset.rounds })} className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs hover:bg-slate-50 dark:border-slate-700 dark:hover:bg-slate-800">{preset.focus}/{preset.rest} × {preset.rounds}</button>
-            ))}
-          </div>
-        </div>
-        <div className="mt-4 grid grid-cols-3 gap-3">
-          {([['focus', 'Focus (min)', planner.focus, 180], ['break', 'Break (min)', planner.break, 60], ['rounds', 'Rounds', planner.rounds, 20]] as const).map(([key, labelText, value, max]) => (
-            <label key={key} className="text-xs text-slate-500">{labelText}<input type="number" min="1" max={max} value={value} onChange={(e) => setPlanner((p) => ({ ...p, [key]: Math.max(1, Number(e.target.value) || 1) }))} className="mt-1 w-full rounded-lg border border-slate-200 bg-transparent px-2 py-2 text-sm text-slate-900 dark:border-slate-700 dark:text-white" /></label>
-          ))}
-        </div>
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <span className="text-xs text-slate-500">{plannerActive ? `Round ${plannerRound} of ${planner.rounds}` : 'Choose a preset or customize your plan'}</span>
-          <button type="button" onClick={applyPlanner} className="rounded-lg bg-blue-500 px-4 py-2 text-xs font-medium text-white hover:bg-blue-600">Start Planner</button>
         </div>
       </div>
 

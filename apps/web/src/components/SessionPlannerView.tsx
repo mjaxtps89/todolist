@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Check, Play, RotateCcw } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Check, Minimize2, Play, RotateCcw, Maximize2 } from 'lucide-react';
 import { usePomodoroStore } from '../store/usePomodoroStore';
 
 type Plan = { focus: number; break: number; rounds: number };
@@ -8,7 +8,8 @@ export function SessionPlannerView() {
   const [plan, setPlan] = useState<Plan>({ focus: 25, break: 5, rounds: 4 });
   const [started, setStarted] = useState(false);
   const [currentBlock, setCurrentBlock] = useState(0);
-  const { setMode, setSecondsLeft, setRunning } = usePomodoroStore();
+  const [fullscreen, setFullscreen] = useState(false);
+  const { secondsLeft, running, setMode, setSecondsLeft, setRunning } = usePomodoroStore();
 
   const blocks = useMemo(() => Array.from({ length: plan.rounds * 2 }, (_, index) => ({
     type: index % 2 === 0 ? 'focus' : 'break',
@@ -30,6 +31,25 @@ export function SessionPlannerView() {
     setRunning(false);
   };
 
+  useEffect(() => {
+    if (!started || secondsLeft !== 0) return;
+    const next = currentBlock + 1;
+    if (next >= blocks.length) {
+      setRunning(false);
+      return;
+    }
+    const nextBlock = blocks[next];
+    if (!nextBlock) return;
+    setCurrentBlock(next);
+    setMode(nextBlock.type === 'focus' ? 'focus' : 'short');
+    setSecondsLeft(nextBlock.minutes * 60);
+    setRunning(true);
+  }, [blocks, currentBlock, secondsLeft, setMode, setRunning, setSecondsLeft, started]);
+
+  const formatTime = (value: number) => `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`;
+  const currentDuration = (blocks[currentBlock]?.minutes ?? plan.focus) * 60;
+  const blockProgress = Math.min(1, Math.max(0, (currentDuration - secondsLeft) / Math.max(1, currentDuration)));
+
   return (
     <div className="space-y-6">
       <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
@@ -49,9 +69,27 @@ export function SessionPlannerView() {
         </div>
         <div className="mt-6 flex gap-2">
           <button type="button" onClick={startPlanner} className="inline-flex items-center gap-2 rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white hover:bg-blue-600"><Play className="h-4 w-4" /> Start Planner</button>
+          <button type="button" onClick={() => setFullscreen(true)} disabled={!started} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium disabled:opacity-40 dark:border-slate-700"><Maximize2 className="h-4 w-4" /> Focus Mode</button>
           <button type="button" onClick={resetPlanner} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium dark:border-slate-700"><RotateCcw className="h-4 w-4" /> Reset</button>
         </div>
       </div>
+
+      {fullscreen && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-[#070B14] px-6 py-8 text-white">
+          <button type="button" onClick={() => setFullscreen(false)} className="absolute right-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 hover:bg-white/15"><Minimize2 className="h-3.5 w-3.5" /> Exit Focus Mode</button>
+          <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center">
+            <p className="text-center text-sm font-medium uppercase tracking-[0.3em] text-blue-300">{blocks[currentBlock]?.type ?? 'complete'} · Round {blocks[currentBlock]?.round ?? plan.rounds}</p>
+            <div className="mt-5 text-center text-[clamp(5rem,18vw,14rem)] font-semibold leading-none tabular-nums tracking-tight">{formatTime(secondsLeft)}</div>
+            <div className="mt-10 overflow-x-auto pb-5">
+              <div className="relative flex min-w-[680px] gap-2 pt-5">
+                <div className="absolute left-0 right-0 top-0 h-1 rounded-full bg-white/15"><div className="h-full rounded-full bg-blue-400 transition-all duration-1000" style={{ width: `${((currentBlock + blockProgress) / Math.max(1, blocks.length)) * 100}%` }} /></div>
+                {blocks.map((block, index) => <div key={index} className={`relative flex-1 rounded-xl border p-3 text-center ${index === currentBlock ? 'border-blue-400 bg-blue-500/20' : index < currentBlock ? 'border-emerald-400/40 bg-emerald-500/10' : 'border-white/10 bg-white/5'}`}><p className="text-xs font-semibold capitalize">{block.type}</p><p className="mt-1 text-lg font-bold">{block.minutes}m</p><p className="text-[11px] text-white/50">{index < currentBlock ? 'Done' : `Round ${block.round}`}</p></div>)}
+              </div>
+            </div>
+            <div className="mt-4 flex justify-center gap-3"><button type="button" onClick={() => setRunning(!running)} className="rounded-full bg-white px-6 py-2.5 text-sm font-medium text-slate-900">{running ? 'Pause' : 'Resume'}</button><button type="button" onClick={resetPlanner} className="rounded-full bg-white/10 px-6 py-2.5 text-sm font-medium text-white hover:bg-white/20">Reset</button></div>
+          </div>
+        </div>
+      )}
 
       <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-4 flex items-center justify-between"><h3 className="text-sm font-semibold">Your session blocks</h3><span className="text-xs text-slate-500">{plan.focus} / {plan.break} × {plan.rounds}</span></div>
