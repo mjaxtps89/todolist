@@ -36,7 +36,7 @@ import { useLanguageStore, useT } from './lib/i18n';
 import { usePomodoroStore } from './store/usePomodoroStore';
 import { useTimerStore } from './store/useTimerStore';
 import { useTasksStore } from './store/useTasksStore';
-import { playTimerSound, sendTimerNotification } from './lib/sound';
+import { playTimerAlarm, playTimerSound, sendTimerNotification } from './lib/sound';
 import { PomodoroView } from './components/PomodoroView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { DrawCanvas } from './components/DrawCanvas';
@@ -88,7 +88,7 @@ export default function App() {
       if (finished) {
         const state = usePomodoroStore.getState();
         if (state.soundEnabled) {
-          playTimerSound(state.soundStyle, state.volume);
+          playTimerAlarm(state.soundStyle, state.volume);
         }
         if (state.desktopNotify) {
           sendTimerNotification('Timer finished!', 'Your countdown timer is up.');

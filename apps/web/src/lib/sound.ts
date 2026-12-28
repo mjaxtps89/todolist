@@ -63,6 +63,12 @@ export function playTimerSound(style: SoundStyle = 'bell', volume = 0.25): void 
   }
 }
 
+export function playTimerAlarm(style: SoundStyle = 'bell', volume = 0.25): void {
+  for (let second = 0; second < 5; second += 1) {
+    window.setTimeout(() => playTimerSound(style, volume), second * 1000);
+  }
+}
+
 export function playTickSound(volume = 0.25): void {
   const ctx = getAudioContext();
   if (!ctx || volume <= 0) return;
