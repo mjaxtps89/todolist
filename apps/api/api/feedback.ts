@@ -114,7 +114,7 @@ export default withHandler(
             'Thanks for helping improve To Do Lists. We received your message and our team will review it shortly.',
             '',
             `Feedback category: ${category}`,
-            body.rating ? `Rating: ${body.rating}/5` : '',
+            body.rating ? `Rating: ${ratingStars(body.rating)} (${body.rating}/5)` : '',
             '',
             'Your message:',
             message,
@@ -127,7 +127,7 @@ export default withHandler(
             <p style="margin:0;color:#334155;font-size:16px;line-height:1.7;">Hi${body.name ? ` ${escapeHtml(body.name.trim())}` : ''},</p>
             <p style="margin:14px 0 0;color:#475569;font-size:15px;line-height:1.7;">Thanks for helping improve To Do Lists. Your message has been received and our team will review it shortly.</p>
             <div style="margin-top:22px;padding:16px 18px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;color:#1e40af;font-size:14px;">Feedback category: <strong style="text-transform:capitalize;">${escapeHtml(category)}</strong></div>
-            ${body.rating ? `<div style="margin-top:12px;color:#475569;font-size:14px;">Rating: <strong>${body.rating}/5</strong></div>` : ''}
+            ${body.rating ? `<div style="margin-top:12px;padding:14px 16px;background:#fffbeb;border:1px solid #fde68a;border-radius:12px;color:#92400e;font-size:14px;">Your rating: <span style="color:#f59e0b;font-size:22px;letter-spacing:2px;">${ratingStars(body.rating)}</span> <span>(${body.rating}/5)</span></div>` : ''}
             <div style="margin-top:18px;padding:18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;white-space:pre-wrap;color:#334155;font-size:15px;line-height:1.6;"><strong>Your message:</strong><br />${escapeHtml(message)}</div>
             <p style="margin:22px 0 0;color:#64748b;font-size:13px;line-height:1.6;">This is an automatic confirmation. We’ll get back to you if a response is needed.</p>
           `),

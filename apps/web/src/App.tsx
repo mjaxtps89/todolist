@@ -27,6 +27,7 @@ import {
   Sun,
   Timer,
   Trash2,
+  Edit3,
   X,
 } from 'lucide-react';
 import { SUBJECT_COLORS, type TaskPriority } from '@studyos/shared';
@@ -140,6 +141,7 @@ export default function App() {
   const [newNoteTitle, setNewNoteTitle] = useState('');
   const [newNoteBody, setNewNoteBody] = useState('');
   const [newNoteTaskId, setNewNoteTaskId] = useState('');
+  const [editingNoteId, setEditingNoteId] = useState<string | null>(null);
   const richTasks = useTasksStore((s) => s.tasks);
   const [noteTaskLinks, setNoteTaskLinks] = useState<Record<string, string>>(() => {
     try {
@@ -428,7 +430,11 @@ export default function App() {
                 onSubmit={(e) => {
                   e.preventDefault();
                   if (!newNoteTitle.trim()) return;
-                  store.addNote(newNoteTitle.trim(), newNoteBody.trim());
+                  if (editingNoteId) {
+                    store.updateNote(editingNoteId, newNoteTitle.trim(), newNoteBody.trim());
+                  } else {
+                    store.addNote(newNoteTitle.trim(), newNoteBody.trim());
+                  }
                   if (newNoteTaskId) {
                     const created = useStudyStore.getState().notes[0];
                     if (created) {
@@ -444,6 +450,7 @@ export default function App() {
                   setNewNoteTitle('');
                   setNewNoteBody('');
                   setNewNoteTaskId('');
+                  setEditingNoteId(null);
                 }}
                 className="space-y-2 rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900"
               >
@@ -477,8 +484,11 @@ export default function App() {
                       ))}
                   </select>
                   <button type="submit" className="inline-flex items-center gap-1.5 rounded-lg bg-blue-500 px-4 py-1.5 text-sm font-medium text-white hover:bg-blue-600">
-                    <Plus className="h-4 w-4" /> Save Note
+                    <Plus className="h-4 w-4" /> {editingNoteId ? 'Update Note' : 'Save Note'}
                   </button>
+                  {editingNoteId && (
+                    <button type="button" onClick={() => { setEditingNoteId(null); setNewNoteTitle(''); setNewNoteBody(''); }} className="rounded-lg px-3 py-1.5 text-sm text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
+                  )}
                   <button
                     type="button"
                     onClick={() =>
@@ -521,6 +531,9 @@ export default function App() {
                       <div className="flex items-center gap-2">
                         <button onClick={() => store.toggleNoteBookmark(n.id)} aria-label="Bookmark note">
                           <Bookmark className={`h-4 w-4 ${n.bookmarked ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}`} />
+                        </button>
+                        <button onClick={() => { setEditingNoteId(n.id); setNewNoteTitle(n.title); setNewNoteBody(n.content); window.scrollTo({ top: 0, behavior: 'smooth' }); }} className="text-slate-400 hover:text-blue-500" aria-label="Edit note">
+                          <Edit3 className="h-4 w-4" />
                         </button>
                         <button onClick={() => store.deleteNote(n.id)} className="text-slate-400 hover:text-red-500" aria-label="Delete note">
                           <Trash2 className="h-4 w-4" />

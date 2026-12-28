@@ -15,6 +15,8 @@ import {
   Undo2,
   ZoomIn,
   ZoomOut,
+  Maximize2,
+  Minimize2,
 } from 'lucide-react';
 
 type Tool = 'select' | 'pen' | 'highlighter' | 'eraser' | 'line' | 'rect' | 'circle' | 'arrow' | 'text';
@@ -132,6 +134,14 @@ export function DrawCanvas() {
   const [size, setSize] = useState(4);
   const [textSize, setTextSize] = useState(24);
   const [bgStyle, setBgStyle] = useState<'plain' | 'grid' | 'dots'>('dots');
+  const [fullscreen, setFullscreen] = useState(false);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') setFullscreen(false); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [fullscreen]);
 
   // Infinite camera state
   const [pan, setPan] = useState<Point>({ x: 0, y: 0 });
@@ -645,6 +655,10 @@ export function DrawCanvas() {
           >
             <Download className="h-3.5 w-3.5" /> PNG
           </button>
+          <button onClick={() => setFullscreen((value) => !value)} title={fullscreen ? 'Exit full screen' : 'Full screen'} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800">
+            {fullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
+            {fullscreen ? 'Exit' : 'Full screen'}
+          </button>
         </div>
       </div>
 
@@ -667,7 +681,7 @@ export function DrawCanvas() {
                 }
               : undefined
         }
-        className="relative h-[70vh] min-h-[420px] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950"
+        className={`${fullscreen ? 'fixed inset-0 z-50 h-screen w-screen rounded-none' : 'relative h-[70vh] min-h-[420px] rounded-2xl'} overflow-hidden border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950`}
       >
         <canvas
           ref={canvasRef}

@@ -93,9 +93,16 @@ export function StopwatchView() {
 
 export function CountdownTimerView() {
   const { minutes, secondsLeft, running, setPreset, toggleRunning, reset } = useTimerStore();
+  const [customMinutes, setCustomMinutes] = useState(String(minutes));
 
   const applyPreset = (mins: number) => {
     setPreset(mins);
+    setCustomMinutes(String(mins));
+  };
+
+  const applyCustom = () => {
+    const mins = Math.min(1440, Math.max(1, Number(customMinutes) || 1));
+    applyPreset(mins);
   };
 
   const mins = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
@@ -119,6 +126,11 @@ export function CountdownTimerView() {
             {m} min
           </button>
         ))}
+      </div>
+      <div className="mt-4 flex items-center justify-center gap-2">
+        <label htmlFor="custom-timer-minutes" className="text-xs text-slate-500">Custom minutes</label>
+        <input id="custom-timer-minutes" type="number" min="1" max="1440" value={customMinutes} onChange={(e) => setCustomMinutes(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') applyCustom(); }} className="w-20 rounded-lg border border-slate-200 bg-transparent px-2 py-1.5 text-center text-sm dark:border-slate-700" />
+        <button type="button" onClick={applyCustom} disabled={running} className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-200 disabled:opacity-40 dark:bg-slate-800 dark:text-slate-200">Set</button>
       </div>
 
       <div className="tabular-nums my-8 text-7xl font-semibold tracking-tight text-slate-900 dark:text-white">

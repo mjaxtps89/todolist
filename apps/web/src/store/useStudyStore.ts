@@ -65,6 +65,7 @@ interface StudyState {
   updateTaskPriority: (id: string, priority: TaskPriority) => void;
   deleteTask: (id: string) => void;
   addNote: (title: string, content: string, folder?: string, subjectId?: string) => void;
+  updateNote: (id: string, title: string, content: string) => void;
   deleteNote: (id: string) => void;
   toggleNoteBookmark: (id: string) => void;
   addStudySession: (title: string, durationMin: number, subjectId?: string) => void;
@@ -148,6 +149,8 @@ export const useStudyStore = create<StudyState>()(
         ...s.notes,
       ],
     })),
+  updateNote: (id, title, content) =>
+    set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, title, content, updatedAt: nowIso() } : n)) })),
   deleteNote: (id) => set((s) => ({ notes: s.notes.filter((n) => n.id !== id) })),
   toggleNoteBookmark: (id) =>
     set((s) => ({ notes: s.notes.map((n) => (n.id === id ? { ...n, bookmarked: !n.bookmarked } : n)) })),
