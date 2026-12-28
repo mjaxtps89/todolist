@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Bird, Flame, Guitar, Music2, Piano, Waves, Wind, CloudRain, Droplets, Volume2, VolumeX } from 'lucide-react';
 import { ambientAudio, type AmbientSoundId } from '../lib/ambientAudio';
 
@@ -11,10 +11,9 @@ const sounds: Array<{ id: AmbientSoundId; label: string; icon: typeof Bird }> = 
 ];
 
 export function AmbientSoundscape() {
-  const [active, setActive] = useState<AmbientSoundId | null>(null);
+  const [active, setActive] = useState<AmbientSoundId | null>(() => ambientAudio.getActiveSound());
   const [volumes, setVolumes] = useState<Record<string, number>>({});
-  const [muted, setMuted] = useState(false);
-  useEffect(() => () => ambientAudio.stopAll(), []);
+  const [muted, setMuted] = useState(() => ambientAudio.isMuted());
   const toggle = (id: AmbientSoundId) => {
     const isOn = active === id;
     if (isOn) { ambientAudio.stopSound(id); setActive(null); return; }
@@ -28,9 +27,10 @@ export function AmbientSoundscape() {
   };
   const toggleMute = () => {
     if (muted) {
+      ambientAudio.setMuted(false);
       if (active) ambientAudio.setSound(active, true, volumes[active] ?? 0.18);
-    } else if (active) {
-      ambientAudio.stopSound(active);
+    } else {
+      ambientAudio.setMuted(true);
     }
     setMuted((value) => !value);
   };

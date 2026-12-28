@@ -8,6 +8,8 @@ interface ActiveSound {
 class AmbientAudioEngine {
   private ctx: AudioContext | null = null;
   private active = new Map<AmbientSoundId, ActiveSound>();
+  private masterGain: GainNode | null = null;
+  private muted = false;
 
   private getContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -17,6 +19,11 @@ class AmbientAudioEngine {
     if (!Ctx) return null;
     if (!this.ctx) {
       this.ctx = new Ctx();
+    }
+    if (!this.masterGain) {
+      this.masterGain = this.ctx.createGain();
+      this.masterGain.gain.value = 1;
+      this.masterGain.connect(this.ctx.destination);
     }
     if (this.ctx.state === 'suspended') {
       this.ctx.resume().catch(() => {});
@@ -321,7 +328,7 @@ class AmbientAudioEngine {
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, ctx.currentTime);
     gain.gain.setTargetAtTime(volume, ctx.currentTime, 0.15);
-    gain.connect(ctx.destination);
+    gain.connect(this.masterGain ?? ctx.destination);
 
     const stop = this.buildSound(ctx, id, gain);
     this.active.set(id, { gain, stop });
@@ -336,6 +343,21 @@ class AmbientAudioEngine {
 
   public stopAll(): void {
     Array.from(this.active.keys()).forEach((id) => this.stopSound(id));
+  }
+
+  public getActiveSound(): AmbientSoundId | null {
+    return this.active.keys().next().value ?? null;
+  }
+
+  public setMuted(muted: boolean): void {
+    this.muted = muted;
+    const ctx = this.getContext();
+    if (!ctx || !this.masterGain) return;
+    this.masterGain.gain.setTargetAtTime(muted ? 0 : 1, ctx.currentTime, 0.03);
+  }
+
+  public isMuted(): boolean {
+    return this.muted;
   }
 }
 
