@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useStudyStore } from '../store/useStudyStore';
 import { usePomodoroStore } from '../store/usePomodoroStore';
+import { useSessionPlannerStore } from '../store/useSessionPlannerStore';
 import { playTimerSound, requestNotificationPermission, type SoundStyle } from '../lib/sound';
 import { AmbientSoundscape } from './AmbientSoundscape';
 
@@ -132,7 +133,7 @@ export function PomodoroView() {
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <button
-            onClick={() => setRunning(!running)}
+            onClick={() => { if (!running) useSessionPlannerStore.getState().setRunning(false); setRunning(!running); }}
             className="inline-flex items-center gap-2 rounded-lg bg-blue-500 px-6 py-2.5 text-sm font-medium text-white hover:bg-blue-600"
           >
             {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
@@ -192,7 +193,7 @@ export function PomodoroView() {
 
             <div className="mt-10 flex items-center gap-3">
               <button
-                onClick={() => setRunning(!running)}
+                onClick={() => { if (!running) useSessionPlannerStore.getState().setRunning(false); setRunning(!running); }}
                 className={`inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-medium backdrop-blur transition ${
                   focusDark
                     ? 'bg-white/10 text-white hover:bg-white/20'
