@@ -23,22 +23,12 @@ export function SessionPlannerView() {
     setMode('focus');
     setSecondsLeft(plan.focus * 60);
     setRunning(true);
-    setFullscreen(true);
-    document.documentElement.requestFullscreen?.().catch(() => {});
   };
 
   const resetPlanner = () => {
     setStarted(false);
     setCurrentBlock(0);
-    setSecondsLeft(plan.focus * 60);
     setRunning(false);
-    setFullscreen(false);
-    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
-  };
-
-  const exitFocusMode = () => {
-    setFullscreen(false);
-    if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
   };
 
   useEffect(() => {
@@ -62,7 +52,7 @@ export function SessionPlannerView() {
 
   return (
     <div className="space-y-6">
-      {!started && <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+      <div className="rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
         <h2 className="text-lg font-semibold">Session Planner Timer</h2>
         <p className="mt-1 text-sm text-slate-500">Build a focus plan and follow every block in order.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -82,19 +72,11 @@ export function SessionPlannerView() {
           <button type="button" onClick={() => setFullscreen(true)} disabled={!started} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium disabled:opacity-40 dark:border-slate-700"><Maximize2 className="h-4 w-4" /> Focus Mode</button>
           <button type="button" onClick={resetPlanner} className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium dark:border-slate-700"><RotateCcw className="h-4 w-4" /> Reset</button>
         </div>
-      </div>}
-
-      {started && !fullscreen && (
-        <div className="rounded-xl border border-slate-200 bg-white p-6 text-center dark:border-slate-800 dark:bg-slate-900">
-          <p className="text-xs font-medium uppercase tracking-wider text-blue-500">{blocks[currentBlock]?.type} · Round {blocks[currentBlock]?.round}</p>
-          <div className="my-5 text-7xl font-semibold tabular-nums tracking-tight">{formatTime(secondsLeft)}</div>
-          <button type="button" onClick={() => setFullscreen(true)} className="rounded-lg bg-blue-500 px-4 py-2 text-sm font-medium text-white">Open Focus Mode</button>
-        </div>
-      )}
+      </div>
 
       {fullscreen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-[#070B14] px-6 py-8 text-white">
-          <button type="button" onClick={exitFocusMode} className="absolute right-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 hover:bg-white/15"><Minimize2 className="h-3.5 w-3.5" /> Exit Focus Mode</button>
+          <button type="button" onClick={() => setFullscreen(false)} className="absolute right-6 top-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-medium text-white/80 hover:bg-white/15"><Minimize2 className="h-3.5 w-3.5" /> Exit Focus Mode</button>
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center">
             <p className="text-center text-sm font-medium uppercase tracking-[0.3em] text-blue-300">{blocks[currentBlock]?.type ?? 'complete'} · Round {blocks[currentBlock]?.round ?? plan.rounds}</p>
             <div className="mt-5 text-center text-[clamp(5rem,18vw,14rem)] font-semibold leading-none tabular-nums tracking-tight">{formatTime(secondsLeft)}</div>
