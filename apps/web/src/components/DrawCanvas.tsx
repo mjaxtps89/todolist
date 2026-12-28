@@ -683,6 +683,16 @@ export function DrawCanvas() {
         }
         className={`${fullscreen ? 'fixed inset-0 z-50 h-screen w-screen rounded-none' : 'relative h-[70vh] min-h-[420px] rounded-2xl'} overflow-hidden border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-950`}
       >
+        {fullscreen && (
+          <button
+            type="button"
+            onClick={() => setFullscreen(false)}
+            className="absolute right-3 top-3 z-20 inline-flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-xs font-medium text-white shadow-lg hover:bg-slate-700"
+          >
+            <Minimize2 className="h-3.5 w-3.5" />
+            Exit full screen
+          </button>
+        )}
         <canvas
           ref={canvasRef}
           onPointerDown={handlePointerDown}
