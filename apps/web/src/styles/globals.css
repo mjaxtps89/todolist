@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Keep the independent Session Planner palette balanced in dark mode. */
+.dark .bg-amber-500\/10 { background-color: rgb(30 41 59 / 0.92); }
+.dark .bg-amber-100 { background-color: rgb(120 53 15 / 0.35); }
+.dark .border-amber-200 { border-color: rgb(120 53 15 / 0.55); }
+
 :root {
   --studyos-accent: #3B82F6;
 }
