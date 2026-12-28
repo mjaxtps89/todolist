@@ -607,3 +607,45 @@ export const CalendarEvent = getModel('CalendarEvent', calendarEventSchema);
 export const Achievement = getModel('Achievement', achievementSchema);
 export const UserAchievement = getModel('UserAchievement', userAchievementSchema);
 export const Notification = getModel('Notification', notificationSchema);
+
+// 18. SiteMetrics (global counters, e.g. visitor count)
+export interface ISiteMetric {
+  key: string;
+  count: number;
+}
+
+const siteMetricSchema = new Schema<ISiteMetric>(
+  {
+    key: { type: String, required: true, unique: true, trim: true },
+    count: { type: Number, default: 0 },
+  },
+  { timestamps: true },
+);
+
+export const SiteMetric = getModel('SiteMetric', siteMetricSchema);
+
+// 19. Feedback
+export interface IFeedback {
+  category: 'feature' | 'review' | 'bug' | 'contact';
+  name?: string;
+  email?: string;
+  rating?: number;
+  message: string;
+}
+
+const feedbackSchema = new Schema<IFeedback>(
+  {
+    category: {
+      type: String,
+      enum: ['feature', 'review', 'bug', 'contact'],
+      default: 'feature',
+    },
+    name: { type: String, trim: true, maxlength: 120 },
+    email: { type: String, trim: true, lowercase: true, maxlength: 160 },
+    rating: { type: Number, min: 1, max: 5 },
+    message: { type: String, required: true, trim: true, maxlength: 4000 },
+  },
+  { timestamps: true },
+);
+
+export const Feedback = getModel('Feedback', feedbackSchema);

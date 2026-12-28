@@ -9,4 +9,16 @@ export default defineConfig({
       '/api': 'http://localhost:3000',
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          charts: ['recharts'],
+          'query-vendor': ['@tanstack/react-query', 'zustand'],
+          icons: ['lucide-react'],
+        },
+      },
+    },
+  },
 });

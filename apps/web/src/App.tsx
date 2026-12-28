@@ -22,6 +22,7 @@ import {
   PenTool,
   Plus,
   Settings,
+  MessageSquarePlus,
   Sparkles,
   Sun,
   Timer,
@@ -45,6 +46,8 @@ import { ExamCountdown } from './components/ExamCountdown';
 import { FlashcardsView } from './components/FlashcardsView';
 import { DashboardView } from './components/DashboardView';
 import { UserGuideView } from './components/UserGuideView';
+import { FeedbackView } from './components/FeedbackView';
+import { VisitorBadge } from './components/VisitorBadge';
 import { TasksView } from './components/TasksView';
 import { StopwatchView, CountdownTimerView } from './components/TimeToolsView';
 import { InstallAppButton } from './components/InstallAppButton';
@@ -64,6 +67,7 @@ const navItems: Array<{ id: NavSection; label: string; icon: typeof LayoutDashbo
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
   { id: 'achievements', label: 'Achievements', icon: Award },
   { id: 'guide', label: 'User Guide', icon: Compass },
+  { id: 'feedback', label: 'Feedback', icon: MessageSquarePlus },
   { id: 'settings', label: 'Settings', icon: Settings },
 ];
 
@@ -369,6 +373,7 @@ export default function App() {
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:gap-2.5">
+            <VisitorBadge />
             <InstallAppButton />
             <button
               onClick={toggleTheme}
@@ -538,6 +543,7 @@ export default function App() {
           {activeSection === 'analytics' && <AnalyticsView />}
           {activeSection === 'achievements' && <AchievementsView />}
           {activeSection === 'guide' && <UserGuideView />}
+          {activeSection === 'feedback' && <FeedbackView />}
 
           {activeSection === 'calendar' && <CalendarView />}
           {activeSection === 'flashcards' && <FlashcardsView />}

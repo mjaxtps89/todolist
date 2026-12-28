@@ -29,6 +29,7 @@ export type NavSection =
   | 'analytics'
   | 'achievements'
   | 'guide'
+  | 'feedback'
   | 'settings';
 
 const nowIso = () => new Date().toISOString();

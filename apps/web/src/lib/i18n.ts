@@ -36,6 +36,7 @@ export const translations = {
       analytics: 'Analytics',
       achievements: 'Achievements',
       guide: 'User Guide',
+      feedback: 'Feedback',
       settings: 'Settings',
     },
     common: {
@@ -143,6 +144,7 @@ export const translations = {
       analytics: 'စာရင်းအင်း',
       achievements: 'အောင်မြင်မှုများ',
       guide: 'အသုံးပြုနည်း',
+      feedback: 'အကြံပြုချက်',
       settings: 'ဆက်တင်များ',
     },
     common: {
