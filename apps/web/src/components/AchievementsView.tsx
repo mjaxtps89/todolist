@@ -224,9 +224,8 @@ export function AchievementsView() {
             const Icon = a.icon;
             const unlocked = a.current >= a.target;
             const pct = Math.min(100, Math.round((a.current / a.target) * 100));
-            const earnedDate = unlockedMap[a.id]
-              ? new Date(unlockedMap[a.id]).toLocaleDateString()
-              : null;
+            const earnedAt = unlockedMap[a.id];
+            const earnedDate = earnedAt ? new Date(earnedAt).toLocaleDateString() : null;
 
             return (
               <div

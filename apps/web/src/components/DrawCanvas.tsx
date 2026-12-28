@@ -321,7 +321,7 @@ export function DrawCanvas() {
     }
     if (!activeElement) return;
     const world = toWorld(e.clientX, e.clientY);
-    if (activeElement.type === 'pen' || activeElement.type === 'highlighter' || activeElement.type === 'eraser') {
+    if ('points' in activeElement) {
       setActiveElement({ ...activeElement, points: [...activeElement.points, world] });
     } else if (e.shiftKey && (activeElement.type === 'circle' || activeElement.type === 'rect')) {
       const dx = world.x - activeElement.from.x;
@@ -393,7 +393,7 @@ export function DrawCanvas() {
 
     for (const el of elements) {
       const p = el.size * (el.type === 'highlighter' || el.type === 'eraser' ? 2.5 : 1);
-      if (el.type === 'pen' || el.type === 'highlighter' || el.type === 'eraser') {
+      if ('points' in el) {
         for (const pt of el.points) expand(pt.x, pt.y, p);
       } else {
         expand(el.from.x, el.from.y, p);

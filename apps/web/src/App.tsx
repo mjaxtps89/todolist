@@ -508,7 +508,6 @@ export default function App() {
             </div>
           )}
 
-          {activeSection === 'matrix' && <EisenhowerMatrix />}
           {activeSection === 'draw' && <DrawCanvas />}
 
           {activeSection === 'pomodoro' && <PomodoroView />}
