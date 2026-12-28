@@ -102,6 +102,19 @@ export default function App() {
     return () => window.clearInterval(id);
   }, [countdownTimer.running]);
 
+  useEffect(() => {
+    if (!sessionPlannerTimer.running || activeSection === 'session-planner') return;
+    const id = window.setInterval(() => {
+      const finished = useSessionPlannerStore.getState().secondsLeft === 1;
+      useSessionPlannerStore.getState().tick();
+      if (finished) {
+        const state = usePomodoroStore.getState();
+        if (state.soundEnabled) playTimerAlarm(state.soundStyle, state.volume);
+      }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [sessionPlannerTimer.running, activeSection]);
+
   const timerFloatingMins = String(Math.floor(countdownTimer.secondsLeft / 60)).padStart(2, '0');
   const timerFloatingSecs = String(countdownTimer.secondsLeft % 60).padStart(2, '0');
   const plannerFloatingMins = String(Math.floor(sessionPlannerTimer.secondsLeft / 60)).padStart(2, '0');
