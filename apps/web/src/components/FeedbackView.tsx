@@ -24,7 +24,7 @@ export function FeedbackView() {
   const [errorMsg, setErrorMsg] = useState('');
 
   const mailtoSubject = encodeURIComponent(
-    `[StudyOS] ${CATEGORIES.find((c) => c.id === category)?.label ?? 'Feedback'}`,
+    `[To Do Lists] ${CATEGORIES.find((c) => c.id === category)?.label ?? 'Feedback'}`,
   );
   const mailtoBody = encodeURIComponent(
     [
