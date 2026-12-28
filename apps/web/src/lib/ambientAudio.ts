@@ -1,4 +1,4 @@
-export type AmbientSoundId = 'rain' | 'water' | 'fire' | 'wind' | 'waves' | 'brown';
+export type AmbientSoundId = 'rain' | 'water' | 'fire' | 'birds' | 'wind' | 'waves' | 'guitar' | 'piano' | 'music-box' | 'brown';
 
 interface ActiveSound {
   gain: GainNode;
@@ -247,6 +247,47 @@ class AmbientAudioEngine {
       src.connect(filter);
       filter.connect(swellGain);
       swellGain.connect(gain);
+    } else if (id === 'birds') {
+      let stopped = false;
+      let timeout: number | undefined;
+      const chirp = () => {
+        if (stopped) return;
+        const start = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const chirpGain = ctx.createGain();
+        osc.type = 'sine';
+        const base = 1100 + Math.random() * 900;
+        osc.frequency.setValueAtTime(base, start);
+        osc.frequency.exponentialRampToValueAtTime(base * (1.25 + Math.random() * 0.35), start + 0.12);
+        osc.frequency.exponentialRampToValueAtTime(base * 0.82, start + 0.24);
+        chirpGain.gain.setValueAtTime(0.0001, start);
+        chirpGain.gain.exponentialRampToValueAtTime(0.16, start + 0.025);
+        chirpGain.gain.exponentialRampToValueAtTime(0.0001, start + 0.28);
+        osc.connect(chirpGain); chirpGain.connect(gain); osc.start(start); osc.stop(start + 0.3);
+        timeout = window.setTimeout(chirp, 1800 + Math.random() * 5500);
+      };
+      chirp();
+      cleanups.push(() => { stopped = true; if (timeout) window.clearTimeout(timeout); });
+    } else if (id === 'guitar' || id === 'piano' || id === 'music-box') {
+      let stopped = false;
+      let timeout: number | undefined;
+      const scale = id === 'guitar' ? [196, 220, 247, 294, 330, 392, 440] : [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33];
+      const playNote = () => {
+        if (stopped) return;
+        const start = ctx.currentTime;
+        const root = scale[Math.floor(Math.random() * scale.length)]!;
+        const osc = ctx.createOscillator(); const noteGain = ctx.createGain();
+        osc.type = id === 'guitar' ? 'triangle' : id === 'piano' ? 'sine' : 'square';
+        osc.frequency.setValueAtTime(root * (Math.random() > 0.7 ? 2 : 1), start);
+        const duration = id === 'music-box' ? 1.2 : id === 'piano' ? 1.7 : 2.4;
+        noteGain.gain.setValueAtTime(0.0001, start);
+        noteGain.gain.exponentialRampToValueAtTime(id === 'music-box' ? 0.055 : 0.08, start + 0.015);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+        osc.connect(noteGain); noteGain.connect(gain); osc.start(start); osc.stop(start + duration + 0.05);
+        timeout = window.setTimeout(playNote, (id === 'guitar' ? 1700 : 1100) + Math.random() * 2600);
+      };
+      playNote();
+      cleanups.push(() => { stopped = true; if (timeout) window.clearTimeout(timeout); });
     } else {
       // Soft brown noise for deep focus
       const src = startNoise('brown');

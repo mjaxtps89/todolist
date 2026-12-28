@@ -16,6 +16,7 @@ import {
 import { useStudyStore } from '../store/useStudyStore';
 import { usePomodoroStore } from '../store/usePomodoroStore';
 import { playTimerSound, requestNotificationPermission, type SoundStyle } from '../lib/sound';
+import { AmbientSoundscape } from './AmbientSoundscape';
 
 function formatMS(totalSeconds: number): string {
   const m = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
@@ -259,6 +260,8 @@ export function PomodoroView() {
           </button>
         </div>
       </div>
+
+      <AmbientSoundscape />
 
       <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
         <h3 className="mb-3 text-sm font-semibold">Recent Focus Sessions</h3>
