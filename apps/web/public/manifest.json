@@ -3,7 +3,11 @@
   "short_name": "To Do Lists",
   "description": "All-in-one student productivity and to-do list platform",
   "start_url": "/",
-  "display": "fullscreen",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
   "background_color": "#ffffff",
   "theme_color": "#3B82F6",
   "icons": [
