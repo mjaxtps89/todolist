@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --studyos-accent: #3B82F6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans bg-slate-50 text-slate-900 antialiased dark:bg-[#0B0F19] dark:text-slate-100;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--studyos-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dynamic Accent Color Overrides */
+.bg-blue-500 {
+  background-color: var(--studyos-accent) !important;
+}
+.hover\:bg-blue-600:hover {
+  background-color: var(--studyos-accent) !important;
+  filter: brightness(0.92);
+}
+.text-blue-500,
+.text-blue-600 {
+  color: var(--studyos-accent) !important;
+}
+.border-blue-500 {
+  border-color: var(--studyos-accent) !important;
+}
+.accent-blue-500 {
+  accent-color: var(--studyos-accent) !important;
+}
+
+/* Accessibility: Reduce Motion */
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Accessibility: High Contrast */
+html.high-contrast {
+  filter: contrast(1.18);
+}
+html.high-contrast * {
+  border-color: #475569;
+}
+html.dark.high-contrast * {
+  border-color: #94a3b8;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300/70 hover:bg-slate-400/80 dark:bg-slate-700/70 dark:hover:bg-slate-600/80;
+}

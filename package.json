@@ -1,0 +1,22 @@
+{
+  "name": "studyos",
+  "private": true,
+  "version": "0.1.0",
+  "description": "StudyOS — All-in-one student productivity and learning platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace=@studyos/web",
+    "dev:api": "npm run dev --workspace=@studyos/api",
+    "build": "npm run build --workspaces --if-present",
+    "build:web": "npm run build --workspace=@studyos/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
