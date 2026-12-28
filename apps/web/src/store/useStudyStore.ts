@@ -21,6 +21,7 @@ export type NavSection =
   | 'notes'
   | 'draw'
   | 'pomodoro'
+  | 'session-planner'
   | 'stopwatch'
   | 'timer'
   | 'calendar'

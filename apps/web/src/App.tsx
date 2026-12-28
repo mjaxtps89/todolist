@@ -53,6 +53,7 @@ import { TasksView } from './components/TasksView';
 import { StopwatchView, CountdownTimerView } from './components/TimeToolsView';
 import { InstallAppButton } from './components/InstallAppButton';
 import { exportToExcel } from './lib/exportExcel';
+import { SessionPlannerView } from './components/SessionPlannerView';
 
 const navItems: Array<{ id: NavSection; label: string; icon: typeof LayoutDashboard }> = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -60,6 +61,7 @@ const navItems: Array<{ id: NavSection; label: string; icon: typeof LayoutDashbo
   { id: 'notes', label: 'Notes', icon: FileText },
   { id: 'draw', label: 'Draw Canvas', icon: PenTool },
   { id: 'pomodoro', label: 'Pomodoro', icon: Timer },
+  { id: 'session-planner', label: 'Session Planner Timer', icon: Timer },
   { id: 'stopwatch', label: 'Stopwatch', icon: Clock },
   { id: 'timer', label: 'Timer', icon: Flame },
   { id: 'calendar', label: 'Calendar', icon: Calendar },
@@ -551,6 +553,7 @@ export default function App() {
           {activeSection === 'draw' && <DrawCanvas />}
 
           {activeSection === 'pomodoro' && <PomodoroView />}
+          {activeSection === 'session-planner' && <SessionPlannerView />}
           {activeSection === 'stopwatch' && <StopwatchView />}
           {activeSection === 'timer' && <CountdownTimerView />}
           {activeSection === 'analytics' && <AnalyticsView />}
