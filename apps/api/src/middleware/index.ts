@@ -1,5 +1,4 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
-import { getEnv } from '../config/env.js';
 import { connectDB } from '../config/db.js';
 import { extractBearerOrCookie, verifyAccessToken } from '../lib/auth.js';
 import { AppError, sendError } from '../lib/http.js';
@@ -12,7 +11,8 @@ export interface AuthedRequest extends VercelRequest {
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 export function applyCors(req: VercelRequest, res: VercelResponse): boolean {
-  const allowedOrigin = process.env.WEB_ORIGIN ?? getEnv().WEB_ORIGIN;
+  // CORS should not require auth-only environment variables for public routes.
+  const allowedOrigin = process.env.WEB_ORIGIN ?? 'http://localhost:5173';
   const origin = req.headers.origin;
   if (origin && (origin === allowedOrigin || process.env.NODE_ENV !== 'production')) {
     res.setHeader('Access-Control-Allow-Origin', origin);

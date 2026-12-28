@@ -23,3 +23,14 @@ export function getEnv(): Env {
   cachedEnv = parsed.data;
   return cachedEnv;
 }
+
+/**
+ * Database-only configuration for public endpoints such as feedback.
+ * Keeping this separate prevents an unrelated auth secret from blocking
+ * endpoints that do not use authentication.
+ */
+export function getMongoUri(): string {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) throw new Error('MONGODB_URI is required');
+  return uri;
+}
