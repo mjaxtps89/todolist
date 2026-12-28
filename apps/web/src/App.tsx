@@ -281,6 +281,17 @@ export default function App() {
             );
           })}
         </nav>
+        <div className="border-t border-slate-200 px-4 py-3 text-[11px] text-slate-400 dark:border-slate-800">
+          To Do Lists by{' '}
+          <a
+            href="https://myojetaung.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-blue-500 hover:underline"
+          >
+            Myo Jet Aung
+          </a>
+        </div>
       </aside>
 
       {/* Mobile Sidebar Drawer */}
@@ -327,6 +338,17 @@ export default function App() {
                 );
               })}
             </nav>
+            <div className="border-t border-slate-200 px-4 py-3 text-[11px] text-slate-400 dark:border-slate-800">
+              To Do Lists by{' '}
+              <a
+                href="https://myojetaung.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-blue-500 hover:underline"
+              >
+                Myo Jet Aung
+              </a>
+            </div>
           </aside>
         </div>
       )}
