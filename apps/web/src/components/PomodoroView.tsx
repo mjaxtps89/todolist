@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Bell,
   BellOff,
@@ -48,6 +48,18 @@ export function PomodoroView() {
 
   const [focusFullscreen, setFocusFullscreen] = useState(false);
   const [focusDark, setFocusDark] = useState(true);
+
+  useEffect(() => {
+    if (!focusFullscreen) return;
+    const htmlOverflow = document.documentElement.style.overflow;
+    const bodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.documentElement.style.overflow = htmlOverflow;
+      document.body.style.overflow = bodyOverflow;
+    };
+  }, [focusFullscreen]);
 
   const toggleFocusMode = () => {
     setFocusFullscreen((prev) => {
@@ -158,7 +170,7 @@ export function PomodoroView() {
 
         {focusFullscreen && (
           <div
-            className={`fixed inset-0 z-50 flex flex-col items-center justify-center px-6 transition-colors ${
+            className={`fixed inset-0 z-50 flex h-[100dvh] w-[100vw] flex-col items-center justify-center overflow-hidden px-6 transition-colors ${
               focusDark ? 'bg-[#070B14] text-white' : 'bg-slate-50 text-slate-900'
             }`}
           >
