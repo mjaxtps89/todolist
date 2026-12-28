@@ -1,8 +1,8 @@
 {
-  "name": "studyos",
+  "name": "to-do-lists",
   "private": true,
   "version": "0.1.0",
-  "description": "StudyOS — All-in-one student productivity and learning platform",
+  "description": "To Do Lists — All-in-one student productivity and learning platform",
   "workspaces": [
     "apps/*",
     "packages/*"

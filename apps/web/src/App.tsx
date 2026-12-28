@@ -47,6 +47,7 @@ import { DashboardView } from './components/DashboardView';
 import { UserGuideView } from './components/UserGuideView';
 import { TasksView } from './components/TasksView';
 import { StopwatchView, CountdownTimerView } from './components/TimeToolsView';
+import { InstallAppButton } from './components/InstallAppButton';
 import { exportToExcel } from './lib/exportExcel';
 
 const navItems: Array<{ id: NavSection; label: string; icon: typeof LayoutDashboard }> = [
@@ -248,8 +249,8 @@ export default function App() {
       <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 md:flex">
         <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <img src="/favicon.svg" alt="To Do List logo" className="h-7 w-7 rounded-lg" />
-            <span className="text-sm font-semibold tracking-tight">To Do List</span>
+            <img src="/favicon.svg" alt="To Do Lists logo" className="h-7 w-7 rounded-lg" />
+            <span className="text-sm font-semibold tracking-tight">To Do Lists</span>
           </div>
           <button
             onClick={toggleTheme}
@@ -348,6 +349,7 @@ export default function App() {
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 sm:gap-2.5">
+            <InstallAppButton />
             <button
               onClick={toggleTheme}
               aria-label="Toggle theme"
