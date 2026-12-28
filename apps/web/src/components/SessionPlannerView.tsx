@@ -1,17 +1,44 @@
-import { useEffect, useMemo } from 'react';
-import { Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Maximize2, Minimize2, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react';
 import { useSessionPlannerStore } from '../store/useSessionPlannerStore';
 import { usePomodoroStore } from '../store/usePomodoroStore';
 import { playTimerAlarm, playTimerSound } from '../lib/sound';
 
 export function SessionPlannerView() {
   const s = useSessionPlannerStore();
+  const [focusFullscreen, setFocusFullscreen] = useState(false);
+  useEffect(() => {
+    if (!focusFullscreen) return;
+    const htmlOverflow = document.documentElement.style.overflow;
+    const bodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    return () => { document.documentElement.style.overflow = htmlOverflow; document.body.style.overflow = bodyOverflow; };
+  }, [focusFullscreen]);
+  const toggleFocusMode = () => {
+    setFocusFullscreen((value) => {
+      const next = !value;
+      if (next) document.documentElement.requestFullscreen?.().catch(() => {});
+      else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+      return next;
+    });
+  };
   const timer = s.started;
   const setTimer = (_value: boolean) => {};
   const { soundEnabled, soundStyle, volume, setSoundEnabled, setSoundStyle, setVolume } = usePomodoroStore();
   const blocks = useMemo(() => Array.from({ length: s.rounds * 2 }, (_, i) => ({ type: i % 2 ? 'break' : 'focus', minutes: i % 2 ? s.break : s.focus, round: Math.floor(i / 2) + 1 })), [s.focus, s.break, s.rounds]);
   useEffect(() => { if (!s.running) return; const id = window.setInterval(() => { if (s.secondsLeft === 1 && soundEnabled) playTimerAlarm(soundStyle, volume); s.tick(); }, 1000); return () => window.clearInterval(id); }, [s.running, s.secondsLeft, s.tick, soundEnabled, soundStyle, volume]);
   useEffect(() => { if (s.running) usePomodoroStore.getState().setRunning(false); }, [s.running]);
+  useEffect(() => {
+    if (!timer) return;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = focusFullscreen ? 'Exit Focus Mode' : 'Focus Mode';
+    button.className = 'fixed right-6 top-6 z-[60] rounded-lg border border-amber-300 bg-amber-50 px-3 py-1.5 text-xs text-amber-700 shadow-sm dark:bg-slate-900';
+    button.onclick = toggleFocusMode;
+    document.body.appendChild(button);
+    return () => button.remove();
+  }, [timer, focusFullscreen]);
   const current = blocks[s.currentBlock] ?? blocks[0]!; const fmt = (v: number) => `${String(Math.floor(v / 60)).padStart(2, '0')}:${String(v % 60).padStart(2, '0')}`; const exit = () => { s.reset(); };
   const update = (key: 'focus' | 'break' | 'rounds', value: number) => s.setPlan({ focus: key === 'focus' ? value : s.focus, break: key === 'break' ? value : s.break, rounds: key === 'rounds' ? value : s.rounds });
   const startPlanner = () => { usePomodoroStore.getState().setRunning(false); s.start(); setTimer(true); };
