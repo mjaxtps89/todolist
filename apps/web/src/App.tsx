@@ -167,11 +167,17 @@ export default function App() {
     },
   ];
 
-  // Dynamic streak calculation from completed study sessions
+  // Dynamic streak calculation from completed study sessions and completed tasks
   const streakDays = (() => {
-    const daySet = new Set(
-      store.sessions.map((s) => new Date(s.createdAt).toDateString()),
-    );
+    const daySet = new Set<string>();
+    for (const s of store.sessions) {
+      daySet.add(new Date(s.createdAt).toDateString());
+    }
+    for (const tk of richTasks) {
+      if (tk.status === 'done' && tk.completedAt) {
+        daySet.add(new Date(tk.completedAt).toDateString());
+      }
+    }
     let streak = 0;
     const cursor = new Date();
     if (!daySet.has(cursor.toDateString())) {
@@ -242,10 +248,8 @@ export default function App() {
       <aside className="hidden w-60 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950 md:flex">
         <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500 text-xs font-bold text-white">
-              S
-            </div>
-            <span className="text-sm font-semibold tracking-tight">StudyOS</span>
+            <img src="/favicon.svg" alt="To Do List logo" className="h-7 w-7 rounded-lg" />
+            <span className="text-sm font-semibold tracking-tight">To Do List</span>
           </div>
           <button
             onClick={toggleTheme}

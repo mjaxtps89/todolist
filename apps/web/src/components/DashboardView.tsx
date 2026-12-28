@@ -3,6 +3,8 @@ import {
   Calendar,
   CheckCircle2,
   Circle,
+  Download,
+  FileDown,
   FileText,
   Layers,
   Play,
@@ -13,6 +15,7 @@ import { useStudyStore } from '../store/useStudyStore';
 import { useTasksStore } from '../store/useTasksStore';
 import { usePomodoroStore } from '../store/usePomodoroStore';
 import { useT } from '../lib/i18n';
+import { exportOverallExcel, exportOverallPdf, type OverallExportData } from '../lib/exportExcel';
 
 export function DashboardView() {
   const {
@@ -52,6 +55,40 @@ export function DashboardView() {
         .slice(0, 5),
     [events, todayStr],
   );
+
+  const buildExportData = (): OverallExportData => ({
+    generatedAt: new Date().toLocaleString(),
+    summary: [
+      { label: 'Study Time Today', value: `${todayMinutes} min` },
+      { label: 'Pending Tasks', value: String(pendingTasks.length) },
+      { label: 'Total Notes', value: String(notes.length) },
+      { label: 'Scheduled Exams', value: String(events.filter((e) => e.type === 'exam').length) },
+    ],
+    tasks: activeTasks.map((tk) => ({
+      title: tk.title,
+      category: tk.category,
+      priority: tk.priority,
+      status: tk.status,
+      dueDate: tk.dueDate ?? '',
+      estimatedMin: tk.estimatedMin ? String(tk.estimatedMin) : '',
+    })),
+    notes: notes.map((n) => ({
+      title: n.title,
+      folder: n.folder,
+      bookmarked: n.bookmarked ? 'Yes' : 'No',
+      content: n.content,
+    })),
+    events: events.map((e) => ({
+      title: e.title,
+      type: e.type,
+      date: new Date(e.startAt).toLocaleDateString(),
+    })),
+    sessions: sessions.map((s) => ({
+      title: s.title,
+      durationMin: s.durationMin,
+      date: new Date(s.createdAt).toLocaleString(),
+    })),
+  });
 
   return (
     <div className="space-y-6">
@@ -126,6 +163,21 @@ export function DashboardView() {
         >
           <Layers className="h-3.5 w-3.5" /> {t.nav.flashcards}
         </button>
+
+        <div className="flex flex-wrap gap-2 sm:ml-auto">
+          <button
+            onClick={() => exportOverallExcel(buildExportData())}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-400"
+          >
+            <Download className="h-3.5 w-3.5" /> Export Excel
+          </button>
+          <button
+            onClick={() => exportOverallPdf(buildExportData())}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-xs font-medium text-red-700 transition hover:bg-red-100 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-400"
+          >
+            <FileDown className="h-3.5 w-3.5" /> Export PDF
+          </button>
+        </div>
       </div>
 
       {/* Main Two-Column Section */}
