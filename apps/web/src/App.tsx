@@ -293,10 +293,8 @@ export default function App() {
           <aside className="relative z-10 flex w-64 max-w-[80vw] flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-950">
             <div className="flex h-14 items-center justify-between border-b border-slate-200 px-4 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500 text-xs font-bold text-white">
-                  S
-                </div>
-                <span className="text-sm font-semibold tracking-tight">StudyOS</span>
+                <img src="/favicon.svg" alt="To Do Lists logo" className="h-7 w-7 rounded-lg" />
+                <span className="text-sm font-semibold tracking-tight">To Do Lists</span>
               </div>
               <button
                 onClick={() => setMobileMenuOpen(false)}
