@@ -284,7 +284,7 @@ export default function App() {
         <div className="border-t border-slate-200 px-4 py-3 text-[11px] text-slate-400 dark:border-slate-800">
           To Do Lists by{' '}
           <a
-            href="https://myojetaung.vercel.app/"
+            href="https://myo-jet-aung.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-blue-500 hover:underline"
@@ -341,7 +341,7 @@ export default function App() {
             <div className="border-t border-slate-200 px-4 py-3 text-[11px] text-slate-400 dark:border-slate-800">
               To Do Lists by{' '}
               <a
-                href="https://myojetaung.vercel.app/"
+                href="https://myo-jet-aung.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-blue-500 hover:underline"
