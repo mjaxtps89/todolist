@@ -35,6 +35,7 @@ import { useStudyStore, type NavSection } from './store/useStudyStore';
 import { useLanguageStore, useT } from './lib/i18n';
 import { usePomodoroStore } from './store/usePomodoroStore';
 import { useTimerStore } from './store/useTimerStore';
+import { useSessionPlannerStore } from './store/useSessionPlannerStore';
 import { useTasksStore } from './store/useTasksStore';
 import { playTimerAlarm, playTimerSound, sendTimerNotification } from './lib/sound';
 import { PomodoroView } from './components/PomodoroView';
@@ -82,6 +83,7 @@ export default function App() {
 
   // Global Countdown Timer state (persists across all tabs)
   const countdownTimer = useTimerStore();
+  const sessionPlannerTimer = useSessionPlannerStore();
 
   useEffect(() => {
     if (!countdownTimer.running) return;
@@ -102,6 +104,8 @@ export default function App() {
 
   const timerFloatingMins = String(Math.floor(countdownTimer.secondsLeft / 60)).padStart(2, '0');
   const timerFloatingSecs = String(countdownTimer.secondsLeft % 60).padStart(2, '0');
+  const plannerFloatingMins = String(Math.floor(sessionPlannerTimer.secondsLeft / 60)).padStart(2, '0');
+  const plannerFloatingSecs = String(sessionPlannerTimer.secondsLeft % 60).padStart(2, '0');
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -251,6 +255,16 @@ export default function App() {
           }`}
         >
           {timerFloatingMins}:{timerFloatingSecs}
+        </button>
+      )}
+      {sessionPlannerTimer.running && activeSection !== 'session-planner' && (
+        <button
+          onClick={() => setSection('session-planner')}
+          title="Return to Session Planner Timer"
+          aria-label={`Session Planner Timer ${plannerFloatingMins}:${plannerFloatingSecs}`}
+          className="fixed right-4 top-44 z-50 flex h-16 w-16 items-center justify-center rounded-full border border-amber-400/60 bg-white/85 text-sm font-semibold tabular-nums text-amber-700 shadow-lg backdrop-blur-md transition hover:scale-105 hover:bg-amber-50 dark:border-amber-400/50 dark:bg-slate-900/85 dark:text-amber-300 dark:hover:bg-amber-950/60"
+        >
+          {plannerFloatingMins}:{plannerFloatingSecs}
         </button>
       )}
       {/* Sidebar */}
