@@ -63,8 +63,8 @@ export function playTimerSound(style: SoundStyle = 'bell', volume = 0.25): void 
   }
 }
 
-export function playTimerAlarm(style: SoundStyle = 'bell', volume = 0.25): void {
-  for (let second = 0; second < 5; second += 1) {
+export function playTimerAlarm(style: SoundStyle = 'bell', volume = 0.25, seconds = 5): void {
+  for (let second = 0; second < seconds; second += 1) {
     window.setTimeout(() => playTimerSound(style, volume), second * 1000);
   }
 }

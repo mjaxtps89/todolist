@@ -37,7 +37,7 @@ import { usePomodoroStore } from './store/usePomodoroStore';
 import { useTimerStore } from './store/useTimerStore';
 import { useSessionPlannerStore } from './store/useSessionPlannerStore';
 import { useTasksStore } from './store/useTasksStore';
-import { playTimerAlarm, playTimerSound, sendTimerNotification } from './lib/sound';
+import { playTimerAlarm, sendTimerNotification } from './lib/sound';
 import { PomodoroView } from './components/PomodoroView';
 import { AnalyticsView } from './components/AnalyticsView';
 import { DrawCanvas } from './components/DrawCanvas';
@@ -120,7 +120,7 @@ export default function App() {
         const state = usePomodoroStore.getState();
         const studyState = useStudyStore.getState();
         if (state.soundEnabled) {
-          playTimerSound(state.soundStyle, state.volume);
+          playTimerAlarm(state.soundStyle, state.volume);
         }
         if (state.mode === 'focus') {
           studyState.addStudySession(state.label || 'Focus Session', studyState.pomodoro.focusMin);

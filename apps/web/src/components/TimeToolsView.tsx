@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Flag, Pause, Play, RotateCcw } from 'lucide-react';
-import { playTimerSound, unlockAudio } from '../lib/sound';
+import { playTimerAlarm, unlockAudio } from '../lib/sound';
 import { useTimerStore } from '../store/useTimerStore';
 
 function formatMs(ms: number): string {
@@ -47,7 +47,13 @@ export function StopwatchView() {
 
         <div className="flex flex-wrap items-center justify-center gap-3">
           <button
-            onClick={() => setRunning((r) => !r)}
+            onClick={() => {
+              unlockAudio();
+              setRunning((r) => {
+                if (r) playTimerAlarm('bell', 0.25);
+                return !r;
+              });
+            }}
             className="inline-flex items-center gap-2 rounded-lg bg-blue-500 px-6 py-2.5 text-sm font-medium text-white hover:bg-blue-600"
           >
             {running ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
